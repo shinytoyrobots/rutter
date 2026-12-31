@@ -4,13 +4,15 @@ This page lists problems that have been seen or are likely. For how rutter behav
 
 ## Confirmed
 
-### The Grok install was tested on Linux only
+<a id="the-grok-install-was-tested-on-linux-only"></a>
+
+### The Grok install is not tested on Windows
 
 **What you see:** nothing yet. This is a coverage gap.
 
-**Why:** the Grok route without Claude Code was verified in a Linux environment with Grok 1.0.62. The macOS recheck is still open: Grok 1.0.92 has not been checked. Windows was never tried.
+**Why:** the Grok route was verified on macOS with Grok 1.0.92, in a temporary home folder with no Claude Code settings, and on Linux with Grok 1.0.62, on a machine that never had Claude Code. Windows was never tried.
 
-**What to do:** on macOS, follow the Grok path and report what differs. See also the [not tested](#not-tested) issues.
+**What to do:** on Windows, see [Native Windows](#native-windows) and report what differs.
 
 ### Versions before 1.0.2 lose some summary lines
 
@@ -162,7 +164,7 @@ The Grok installer, the hook, and the instructions-file writers assume a POSIX s
 
 **What you might see:** a hook that stops firing after a client update.
 
-**Why:** the Grok route was verified on Grok 1.0.62. Hook formats and compatibility behavior can change.
+**Why:** the Grok route was last verified on Grok 1.0.92. Hook formats and compatibility behavior can change.
 
 **What to do:** re-run the installer after updating, and check for a new record.
 

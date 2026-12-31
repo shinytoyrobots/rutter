@@ -15,7 +15,7 @@ Pick the path for your client. Each one is a single sequence, and each ends with
 | Any other MCP (Model Context Protocol) client | [Recall only, with npx](#recall-only-with-npx) | One config entry. Search and recall only: with no hook, nothing is captured |
 | Claude Code, from a clone | [From source](./from-source.md) | Eight steps (M1 to M8), starting with a record written by hand. For contributors |
 
-Grok was verified on Linux only ([known issues](./known-issues.md#the-grok-install-was-tested-on-linux-only)). The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see [known issues](./known-issues.md#codex-copilot-cli-antigravity-and-muse-code-without-claude-code).
+The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see [known issues](./known-issues.md#codex-copilot-cli-antigravity-and-muse-code-without-claude-code).
 
 Every path ends in two checks, kept separate on purpose. **Capture:** a new line landed in today's file under `_librarian/sessions/`. **Recall:** your client can answer from it. A record written by hand ([From source, M3](./from-source.md#m3--capture-your-first-memory-by-hand)) shows that storage and recall work. It does not show ambient capture, which needs a real session and a hook.
 
@@ -103,7 +103,7 @@ Your client calls `librarian-recent` and reports the session you just finished, 
 
 > If you also use Claude Code, you can instead [install its plugin](#fast-path-for-claude-code) and Grok will pick that up; use one route, not both.
 
-This covers xAI's `grok` command-line tool, and it needs no Claude Code. You install rutter from npm instead. Check [Before you start](#before-you-start) first. Verified with Grok 1.0.62 (October 2026) on a Linux machine that has never had Claude Code. macOS and Windows are untested; see [known issues](./known-issues.md#the-grok-install-was-tested-on-linux-only).
+This covers xAI's `grok` command-line tool, and it needs no Claude Code. You install rutter from npm instead. Check [Before you start](#before-you-start) first. Verified with Grok 1.0.92 (December 2026) on macOS, in a temporary home folder with no Claude Code settings, and earlier with Grok 1.0.62 on a Linux machine that has never had Claude Code. Windows is untested; see [known issues](./known-issues.md#the-grok-install-was-tested-on-linux-only).
 
 **1. Install rutter.** The npm package is named `rutter-memory`, because `rutter` on npm is an unrelated library.
 

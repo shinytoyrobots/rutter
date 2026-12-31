@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { config } from "../src/config.js";
 import { SERVER_INSTRUCTIONS } from "../src/server.js";
 
-// Grok 1.0.62 keeps the first 2,033 characters of a server's instructions (and of each
+// Grok (1.0.62 and 1.0.92) keeps the first 2,033 characters of a server's instructions (and of each
 // tool description), then appends "… [truncated]"; the cut is in characters, not bytes
 // (docs/instruction-limits-2026-10.md). Claude Code cuts at 4,096 (2,048 before
 // v2.1.296: "Server instructions truncated from 4260 to 2048 chars") and Codex 0.163.0
