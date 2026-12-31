@@ -343,7 +343,7 @@ instead (`claude plugin install rutter@anthropic-plugin-directory`, or `rutter@r
 the marketplace), pass `--config vault_path=/path/to/notes` or run `/plugin configure` with the same
 plugin name afterwards; without a notes folder the server has nothing to read.
 
-Ambient capture has been checked in Claude Code, Codex, and Antigravity, in Grok 1.0.62 and Muse Code 1.4.10 through the installer (Grok on a machine that never had Claude Code), and in one Copilot CLI
+Ambient capture has been checked in Claude Code, Codex, and Antigravity, in Grok 1.0.62 and Muse Code 1.5.5 through the installer (Grok on a machine that never had Claude Code), and in one Copilot CLI
 session, which was captured and then recalled from Claude Code. The directory also
 lists rutter for Cowork; capture there has not been checked.
 
@@ -389,8 +389,9 @@ path](./docs/getting-started.md#grok-path) has the full sequence.
 
 ### Codex
 
-Codex cannot use the plugin. It fills in none of a plugin's variables and installs no hook.
-Verified with Codex 0.163.0. Install rutter with `npm install -g rutter-memory`, then:
+Don't use the plugin with Codex. Codex does not start the plugin's server, and the plugin's hook
+labels its records `claude` ([known issues](./docs/known-issues.md#the-plugin-does-not-work-for-codex)).
+Verified with Codex 0.180.0. Install rutter with `npm install -g rutter-memory`, then:
 
 1. Export `LIBRARIAN_VAULT_PATH` in the shell that launches Codex. Its hooks see only that
    environment, not `~/.claude/settings.json`. Step 3's installer also bakes the folder into the hook
@@ -405,7 +406,7 @@ Verified with Codex 0.163.0. Install rutter with `npm install -g rutter-memory`,
 
 ### GitHub Copilot CLI
 
-Verified with Copilot CLI 1.0.98. Install rutter with `npm install -g rutter-memory`, then:
+Verified with Copilot CLI 1.0.105. Install rutter with `npm install -g rutter-memory`, then:
 
 1. Export `LIBRARIAN_VAULT_PATH` in the shell that launches Copilot. The hook inherits that
    environment. Without it, captures go to the default folder.
@@ -427,7 +428,7 @@ If the turn holds two lines, only the last is kept.
 
 ### Antigravity CLI
 
-This covers the `agy` command-line tool, verified with `agy` 1.3.2. It does not cover the Antigravity
+This covers the `agy` command-line tool, verified with `agy` 1.6.7. It does not cover the Antigravity
 IDE. Install rutter with `npm install -g rutter-memory`, then set it up by hand:
 
 1. Run `rutter-memory install-hook --client antigravity --vault <your notes folder>`.
@@ -457,7 +458,7 @@ To move to another notes folder, re-run the installer with a new `--vault`, then
 
 ### Muse Code
 
-Verified with Muse Code 1.4.10 (`muse`, Meta's terminal agent). Install rutter with
+Verified with Muse Code 1.5.5 (`muse`, Meta's terminal agent). Install rutter with
 `npm install -g rutter-memory`, then run `rutter-memory install-hook --client muse --vault <your notes folder>`.
 It adds the Stop hook and an optional `rutter` server entry to `~/.config/muse/settings.json`, and a marked
 block to `~/.config/muse/AGENTS.md`, because Muse's model wrote no summary lines from the server's

@@ -291,7 +291,7 @@ Compare:
 
 In one place: the server's MCP instructions. The server
 sends them to every client on connect. The README quotes them verbatim, and a test fails if that
-copy drifts. They have to fit in 2,048 characters, because Claude Code silently cuts a server's
+copy drifts. They have to fit in 2,033 characters, because Grok silently cuts a server's
 instructions there, and a test holds the line. Guidance that only matters when *reporting* a result
 lives in the description of the tool that returns it.
 

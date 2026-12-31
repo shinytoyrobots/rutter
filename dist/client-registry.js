@@ -7,7 +7,7 @@ export const CLIENT_CAPABILITIES = {
         capture: true,
         recall: true,
         instructionsFile: false,
-        lastVerified: { version: "2.1.296", date: "2026-10" },
+        lastVerified: { version: "2.1.358", date: "2026-12" },
         qualification: null,
     },
     grok: {
@@ -27,7 +27,7 @@ export const CLIENT_CAPABILITIES = {
         capture: true,
         recall: true,
         instructionsFile: false,
-        lastVerified: { version: "0.163.0", date: "2026-10" },
+        lastVerified: { version: "0.180.0", date: "2026-12" },
         qualification: NO_CLAUDE_CODE,
     },
     copilot: {
@@ -37,7 +37,7 @@ export const CLIENT_CAPABILITIES = {
         capture: true,
         recall: true,
         instructionsFile: true,
-        lastVerified: { version: "1.0.98", date: "2026-10" },
+        lastVerified: { version: "1.0.105", date: "2026-12" },
         qualification: NO_CLAUDE_CODE,
     },
     agy: {
@@ -47,7 +47,7 @@ export const CLIENT_CAPABILITIES = {
         capture: true,
         recall: true,
         instructionsFile: true,
-        lastVerified: { version: "1.3.2", date: "2026-10" },
+        lastVerified: { version: "1.6.7", date: "2026-12" },
         qualification: NO_CLAUDE_CODE,
     },
     muse: {
@@ -57,7 +57,7 @@ export const CLIENT_CAPABILITIES = {
         capture: true,
         recall: true,
         instructionsFile: true,
-        lastVerified: { version: "1.4.10", date: "2026-10" },
+        lastVerified: { version: "1.5.5", date: "2026-12" },
         qualification: NO_CLAUDE_CODE,
     },
 };

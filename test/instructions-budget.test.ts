@@ -5,9 +5,9 @@ import { SERVER_INSTRUCTIONS } from "../src/server.js";
 
 // Grok 1.0.62 keeps the first 2,033 characters of a server's instructions (and of each
 // tool description), then appends "… [truncated]"; the cut is in characters, not bytes
-// (docs/instruction-limits-2026-10.md). Claude Code once cut at 2,048 ("Server
-// instructions truncated from 4260 to 2048 chars") but 2.1.301+ and Codex 0.163.0 pass
-// at least 4,000, so Grok is now the tightest client. Before this test existed the
+// (docs/instruction-limits-2026-10.md). Claude Code cuts at 4,096 (2,048 before
+// v2.1.296: "Server instructions truncated from 4260 to 2048 chars") and Codex 0.163.0
+// passed at least 4,000, so Grok is the tightest client. Before this test existed the
 // instructions were 4,245 characters, so everything past roughly the first half was
 // silently dropped on every connect -- the style contract, the "describe only what is
 // new" rule, and the entire position-line instruction (which started at character
