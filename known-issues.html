@@ -67,8 +67,16 @@
 <h2 id="confirmed">Confirmed</h2>
 <h3 id="the-grok-install-was-tested-on-linux-only">The Grok install was tested on Linux only</h3>
 <p><strong>What you see:</strong> nothing yet. This is a coverage gap.</p>
-<p><strong>Why:</strong> the Grok route without Claude Code was verified in a Linux environment. The macOS recheck is still open. Windows was never tried.</p>
+<p><strong>Why:</strong> the Grok route without Claude Code was verified in a Linux environment with Grok 1.0.62. The macOS recheck is still open: Grok 1.0.92 has not been checked. Windows was never tried.</p>
 <p><strong>What to do:</strong> on macOS, follow the Grok path and report what differs. See also the <a href="#not-tested">not tested</a> issues.</p>
+<h3 id="versions-before-102-lose-some-summary-lines">Versions before 1.0.2 lose some summary lines</h3>
+<p><strong>What you see:</strong> a turn whose final reply had a summary line, and no record of it.</p>
+<p><strong>Why:</strong> the hook read the transcript before the reply the client handed it. Claude Code writes the transcript in the background, so it could still end at the previous line, which was already recorded.</p>
+<p><strong>What to do:</strong> update to 1.0.2 or later. Updating does not recover lines that were already dropped.</p>
+<h3 id="a-summary-line-written-mid-turn-can-still-be-lost">A summary line written mid-turn can still be lost</h3>
+<p><strong>What you see:</strong> a line written before the final reply, with no record.</p>
+<p><strong>Why:</strong> when the final reply has no line, the hook reads the transcript, which can lag. A newer line can replace the earlier one before a later firing picks it up.</p>
+<p><strong>What to do:</strong> put the line in the final reply.</p>
 <h3 id="a-long-grok-turn-can-lose-the-summary-line">A long Grok turn can lose the summary line</h3>
 <p><strong>What you see:</strong> no record from a Grok session whose final reply was very long.</p>
 <p><strong>Why:</strong> Grok truncates the final message it gives the hook at 32,768 characters, and the summary line is at the end.</p>
@@ -82,9 +90,13 @@
 <p><strong>Why:</strong> the hook keeps the last directive it finds in what it reads.</p>
 <p><strong>What to do:</strong> write one line per turn.</p>
 <h3 id="codex-needs-the-rules-block-copilot-cli-and-muse-code-may-need-routing-text">Codex needs the rules block; Copilot CLI and Muse Code may need routing text</h3>
-<p><strong>What you see:</strong> on Codex 0.163.0 without the block <code>install-hook</code> adds to <code>~/.codex/AGENTS.md</code>, the model writes no summary line. Recall worked without the block in two runs and failed in one earlier session, so it is less dependable than capture, not broken.</p>
-<p><strong>Why:</strong> Codex hides a server&#39;s instructions from the model until it loads one of the server&#39;s tools, so the model never learns that rutter exists or how to write the line. The Copilot CLI and Muse Code rules files carry only the capture part of the instructions, not the lines that route "what was I working on?" to rutter&#39;s tools. Whether those two clients recall unprompted without them has not been checked.</p>
+<p><strong>What you see:</strong> on Codex 0.180.0 without the block <code>install-hook</code> adds to <code>~/.codex/AGENTS.md</code>, the model wrote no summary line in three runs. Recall without the block was last checked on 0.163.0: it worked in two runs and failed in one earlier session, so it is less dependable than capture, not broken.</p>
+<p><strong>Why:</strong> Codex shows the model only the first paragraph of a server&#39;s instructions until it loads one of the server&#39;s tools, so the model never learns that rutter exists or how to write the line. The Copilot CLI and Muse Code rules files carry only the capture part of the instructions, not the lines that route "what was I working on?" to rutter&#39;s tools. Whether those two clients recall unprompted without them has not been checked.</p>
 <p><strong>What to do:</strong> on Codex, run <code>rutter-memory install-hook --client codex</code> again after upgrading to get the block. On Copilot CLI or Muse Code, if recall fails, ask for rutter by name.</p>
+<h3 id="the-plugin-does-not-work-for-codex">The plugin does not work for Codex</h3>
+<p><strong>What you see:</strong> Codex records labeled <code>client: claude</code>, or no rutter tools after installing the plugin.</p>
+<p><strong>Why:</strong> Codex 0.180.0 can install the rutter plugin and run its Stop hook, but it does not start the plugin&#39;s server. The plugin&#39;s hook always labels records <code>claude</code>. With the plugin and the npm hook both installed, four of four runs stored one record each, all labeled <code>claude</code>. With the plugin alone, the hook writes to the default notes folder unless <code>LIBRARIAN_VAULT_PATH</code> is set where Codex starts. These runs skipped Codex&#39;s hook trust check.</p>
+<p><strong>What to do:</strong> run <code>codex plugin remove rutter@rutter</code>, and use the <a href="getting-started.html#codex-path">Codex path</a>. Records already written keep their label.</p>
 <h3 id="muse-code-codex-and-copilot-cli-have-client-specific-limits">Muse Code, Codex, and Copilot CLI have client-specific limits</h3>
 <ul>
 <li><strong>Muse Code:</strong> a project <code>AGENTS.md</code> in an untrusted workspace may suppress the user-level rule. The <code>muse</code> command name can also collide with a cmux binary.</li>
@@ -143,7 +155,7 @@
 <li><a href="faq.html">FAQ</a>: how several clients share one memory</li>
 <li><a href="manage-and-privacy.html">Pause, remove, and privacy</a>: pause or remove capture</li>
 </ul>
-<p class="ref-line"><code>docs/known-issues.md@sha256:3a7c80782bc5 · built from main@0e0da08</code> · <time class="date" datetime="2026-11-01">1 November 2026</time> · <a href="sources.json">source hashes</a></p>
+<p class="ref-line"><code>docs/known-issues.md@sha256:b8c3b7eee0c7 · built from main@a7615f1</code> · <time class="date" datetime="2026-12-31">31 December 2026</time> · <a href="sources.json">source hashes</a></p>
 <p class="to-dir"><a href="#doc-directory">Docs navigation</a></p>
 </article>
 </div>

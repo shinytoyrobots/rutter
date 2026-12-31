@@ -171,7 +171,7 @@ tool and a table of how each one captures.</p>
 <p>Two halves, and neither of them contains a model.</p>
 <p><strong>Writing.</strong> As a session finishes something worth recalling, your client emits one line about it —
 a short summary, plus the paths it touched. A Stop hook lifts the newest such line: from the
-transcript in Claude Code, Copilot CLI, and Antigravity, from the final assistant message in Grok, Codex, and Muse Code. It appends that line to a dated file inside your notes directory. Each path
+final assistant message in Claude Code, Grok, Codex, and Muse Code (Claude Code falls back to the transcript), and from the transcript in Copilot CLI and Antigravity. It appends that line to a dated file inside your notes directory. Each path
 is stored with the sha256 of that file&#39;s bytes. The server reads the file and computes that hash
 itself, rather than accepting one from the client, so a client cannot hand it a hash for a file
 that was not on disk. The client still chooses which paths to list. The hash identifies the file&#39;s

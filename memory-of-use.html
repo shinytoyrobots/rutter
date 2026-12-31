@@ -215,9 +215,9 @@ it</a>). The hosts differ in what text the hook reads. On every host the rule
 from <a href="#the-directive">The directive</a> holds: each firing keeps the last session directive in the
 text it reads, and two directives in that text collapse to the last.</p>
 <ul>
-<li><strong>Claude Code</strong> reads the whole transcript. Each firing still keeps only the last directive in
-it. A line that is no longer last survives only if an earlier firing already captured it, so two
-directives written in one turn leave only the second.</li>
+<li><strong>Claude Code</strong> reads the Stop event&#39;s final assistant message first. If that message holds no
+directive, the hook reads the transcript and keeps the last one there, which recovers a line
+written mid-turn. Two directives in one turn leave only the last.</li>
 <li><strong>Grok</strong> reads the Stop event&#39;s final assistant message. Grok clips that message at 32,768
 characters, so a long turn can drop a trailing directive. Two directives in the final message
 collapse to the last.</li>
@@ -340,7 +340,7 @@ data problem solved by editing your memory.</p>
 <h3 id="where-the-contract-lives">Where the contract lives</h3>
 <p>In one place: the server&#39;s MCP instructions. The server
 sends them to every client on connect. The README quotes them verbatim, and a test fails if that
-copy drifts. They have to fit in 2,048 characters, because Claude Code silently cuts a server&#39;s
+copy drifts. They have to fit in 2,033 characters, because Grok silently cuts a server&#39;s
 instructions there, and a test holds the line. Guidance that only matters when <em>reporting</em> a result
 lives in the description of the tool that returns it.</p>
 <p>There is nothing to add to your <code>CLAUDE.md</code>. The README keeps a paste-in only as a fallback if
@@ -610,7 +610,7 @@ server instructions alone, is left to manual review of the log. The log captures
 with a timestamp so that review is possible. The project is prepared to conclude that the
 stateful behavior does not get reached for.</p>
 </div>
-<p class="ref-line"><code>docs/memory-of-use.md@sha256:7208a87e36d0 · built from main@0e0da08</code> · <time class="date" datetime="2026-11-01">1 November 2026</time> · <a href="sources.json">source hashes</a></p>
+<p class="ref-line"><code>docs/memory-of-use.md@sha256:483245131657 · built from main@a7615f1</code> · <time class="date" datetime="2026-12-31">31 December 2026</time> · <a href="sources.json">source hashes</a></p>
 <p class="to-dir"><a href="#doc-directory">Docs navigation</a></p>
 </article>
 </div>
