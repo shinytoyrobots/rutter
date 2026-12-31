@@ -4,6 +4,21 @@ Notable changes to rutter, newest first. Detailed per-ship records — grounds,
 disclosed gaps, and what is being watched — are kept by the maintainer
 outside this repository.
 
+## v1.0.2 — 2026-12-31
+
+- **Summary lines are no longer lost to a lagging transcript.** The capture hook read the client's transcript before
+  the final reply the client handed it. Claude Code writes the transcript in the background, so it could still end at
+  the previous line, which was already recorded, and the new one was dropped. The hook now reads the final reply
+  first and uses the transcript only when the reply has no line. **Lines dropped by earlier versions are not
+  recovered by upgrading.** One gap remains: a line written mid-turn, with none in the final reply, still depends
+  on the transcript.
+- **Dependency security update.** `cross-spawn` 7.1.2, `js-yaml` 3.15.3 and `hono` 4.13.28. rutter parses note
+  frontmatter with `js-yaml`.
+- **Client checks.** Verified with Claude Code 2.1.358, Codex 0.180.0, Copilot CLI 1.0.105, `agy` 1.6.7 and Muse
+  Code 1.5.5. Grok stays at 1.0.62; newer versions have not been checked.
+- **Codex can now run the plugin's hook, which labels records `claude`.** If you installed the plugin in Codex,
+  remove it with `codex plugin remove rutter@rutter` and use the npm install. See known issues.
+
 ## v1.0.1 — 2026-11-14
 
 - **Dependency security update.** Patched versions of the packages the MCP SDK pulls in (body-parser, qs, hono,
