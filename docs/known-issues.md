@@ -12,6 +12,22 @@ This page lists problems that have been seen or are likely. For how rutter behav
 
 **What to do:** on macOS, follow the Grok path and report what differs. See also the [not tested](#not-tested) issues.
 
+### Versions before 1.0.2 lose some summary lines
+
+**What you see:** a turn whose final reply had a summary line, and no record of it.
+
+**Why:** the hook read the transcript before the reply the client handed it. Claude Code writes the transcript in the background, so it could still end at the previous line, which was already recorded.
+
+**What to do:** update to 1.0.2 or later. Updating does not recover lines that were already dropped.
+
+### A summary line written mid-turn can still be lost
+
+**What you see:** a line written before the final reply, with no record.
+
+**Why:** when the final reply has no line, the hook reads the transcript, which can lag. A newer line can replace the earlier one before a later firing picks it up.
+
+**What to do:** put the line in the final reply.
+
 ### A long Grok turn can lose the summary line
 
 **What you see:** no record from a Grok session whose final reply was very long.

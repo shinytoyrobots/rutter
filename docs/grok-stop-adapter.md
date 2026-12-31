@@ -8,6 +8,10 @@ domain: ops
 
 # Grok Stop adapter for rutter capture
 
+> **Note, 2026-12-31: the source order described below was reversed in v1.0.2.** The capture hook now reads the
+> Stop event's final message first and the transcript only when the message holds no line. Claude Code's
+> transcript can lag the reply, so reading it first dropped new lines. The text below is the original record.
+
 **Implemented 2026-08-31.** Both substitution paths landed in `src/capture-cli.ts`
 (`resolveDirective`, `positionDirectiveSourceText` + `isPositionShaped`); tests
 `GROK-1..6` and `GROK-5`/`GROK-5b` in `test/capture.test.ts` and

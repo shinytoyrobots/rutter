@@ -15,21 +15,14 @@ import { classifyClient, parseExplicitIdentity, type Client, type ExplicitIdenti
  *
  * Six accepted stdin shapes:
  *   1. A direct capture payload: {"summary": "...", "refs": [...], "sessionId": "...", "cwd": "..."}
- *   2. A Claude Code Stop payload: {"transcript_path": "...", "session_id": "...", "cwd": "..."}
- *      -- from which the last `librarian-session` directive is extracted.
- *   3. A Grok Stop payload: same as (2) but its `transcript_path` points at an
- *      ACP `updates.jsonl` stream that carries no directive in `message.content`,
- *      so the directive is lifted from the Stop event's `lastAssistantMessage`
- *      field instead. See docs/grok-stop-adapter.md. The substitution to
- *      `lastAssistantMessage` is reached ONLY when the transcript extract yields
- *      no directive of that kind, so a real Claude transcript (shape 2) always
- *      wins and never consults `lastAssistantMessage`; this is safe because
- *      `lastAssistantMessage` is a subset of the transcript extract (it cannot
- *      narrow the scan onto a source that hides a directive the extract held).
- *   4. A Codex Stop payload: `session_id`, `cwd`, and `last_assistant_message`
- *      (snake_case). Handled by the same fallback as (3) with the same
- *      precedence; only directives in the FINAL assistant message are seen.
- *      See codex-compatibility.md.
+ *   2. A Claude Code Stop payload: `transcript_path`, `session_id`, `cwd`, and
+ *      `last_assistant_message` (snake_case).
+ *   3. A Grok Stop payload: camelCase `lastAssistantMessage`; its `transcript_path`
+ *      points at an ACP `updates.jsonl` stream that carries no directive in
+ *      `message.content`. See docs/grok-stop-adapter.md.
+ *   4. A Codex Stop payload: `session_id`, `cwd`, and `last_assistant_message`.
+ *      Only directives in the FINAL assistant message are seen. See
+ *      codex-compatibility.md.
  *   5. An Antigravity (`agy`) Stop payload: camelCase `conversationId`,
  *      `transcriptPath`, `workspacePaths`, `error`, and NO assistant text. It is
  *      normalized up front (`normalizeAntigravity`): the assistant text of the
@@ -48,7 +41,11 @@ import { classifyClient, parseExplicitIdentity, type Client, type ExplicitIdenti
  * provenance from it (SCN-005); a payload without it captures exactly as before
  * for both kinds (SR-016).
  *
- * Session capture reads `transcriptText` computed once up front.
+ * Source order for shapes 2-4 (SR-108): the Stop event's own message first, then
+ * the transcript only when the message is absent or holds no parseable directive.
+ * The transcript is written asynchronously and may lag the reply that just ended,
+ * so reading it first finds the previous turn's line and drops the new one. The
+ * two sources are never concatenated.
  */
 
 interface StopPayload {
@@ -58,15 +55,13 @@ interface StopPayload {
   refs?: string[];
   sessionId?: string;
   /**
-   * Grok Stop field: the finished assistant reply for the turn, verbatim. The
-   * fallback directive source when `transcript_path` (an `updates.jsonl` ACP
-   * stream on Grok) yields nothing. Grok sends camelCase and no
+   * Grok Stop field: the finished assistant reply for the turn, verbatim. Grok sends camelCase and no
    * `last_assistant_message` snake alias; `transcript_path` is Grok's own key,
    * so no `transcriptPath` alias is needed. See docs/grok-stop-adapter.md.
    */
   lastAssistantMessage?: string;
   /**
-   * Codex Stop field: the same finished assistant reply, snake_case. Used only
+   * Claude Code and Codex Stop field: the same reply, snake_case. Used only
    * when Grok's camelCase field is not a string; the two are never combined.
    */
   last_assistant_message?: string | null;
@@ -250,33 +245,23 @@ function runSessionCapture(payload: StopPayload, getTranscriptText: () => string
 }
 
 /**
- * Direct payload wins; then the Claude production path (a real `transcript_path`
- * directive); then, only if that yielded nothing, the Grok Stop event's
- * `lastAssistantMessage`. The order is load-bearing: a real Claude transcript
- * always wins and never reaches the `lastAssistantMessage` branch, and because
- * `lastAssistantMessage` is a subset of the transcript extract, the fall-through
- * can only ever substitute a source that also has no directive -- it can never
- * narrow the scan and drop a directive the transcript held. See
- * docs/grok-stop-adapter.md.
+ * Direct payload wins; then the Stop event's own final message; then, only if the
+ * message is absent or yields nothing, the transcript (SR-108). The transcript can
+ * lag the message, so it must not be read first. It still recovers a line written
+ * earlier in the turn, or one a previous firing missed.
  */
 function resolveDirective(payload: StopPayload, getTranscriptText: () => string): SessionDirective | null {
   if (typeof payload.summary === "string") {
     return { summary: payload.summary, refs: payload.refs };
   }
-  if (payload.transcript_path) {
-    const fromTranscript = parseSessionDirective(getTranscriptText());
-    if (fromTranscript) return fromTranscript; // Claude path unchanged
-  }
   const message = assistantMessage(payload);
-  if (message !== null) {
-    return parseSessionDirective(message); // Grok/Codex Stop fallback (may be null)
-  }
-  return null;
+  const fromMessage = message === null ? null : parseSessionDirective(message);
+  if (fromMessage) return fromMessage;
+  return payload.transcript_path ? parseSessionDirective(getTranscriptText()) : null;
 }
 
 /**
- * The Stop event's finished assistant reply, for hosts whose transcript carries
- * no directive. Grok's camelCase field wins when it is a string; otherwise
+ * The Stop event's finished assistant reply. Grok's camelCase field wins when it is a string; otherwise
  * Codex's snake_case field. Exactly one source is returned -- never a
  * concatenation (see `positionDirectiveSourceText`). Non-string values
  * (null, numbers, objects) are treated as absent.
@@ -451,8 +436,8 @@ const COPILOT_POLL_MS = 50;
 /**
  * Maps a Copilot `agentStop` payload (either casing) onto the shape the shared
  * paths read: the current turn's assistant text becomes the message fallback.
- * The result never carries `transcript_path`, or `resolveDirective` would run the
- * Claude reader over `events.jsonl` first.
+ * The result never carries `transcript_path`, or `resolveDirective` would fall back
+ * to running the Claude reader over `events.jsonl`.
  *
  * Copilot flushes the turn to `events.jsonl` up to ~100 ms AFTER the hook starts
  * (probed: 10 of 10 immediate reads missed the reply). It writes a `hook.start`

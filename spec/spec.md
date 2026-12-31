@@ -1,11 +1,11 @@
 ---
-version: "17.0.0"
+version: "17.1.0"
 status: active
 effort:
   - s1-5-ambient-capture   # converged
   - decision-graph         # active (v3.8.0 Phase 0 shipped; v3.12.0 Phase A drafted; v4.0.0 panel amendments; v5.0.0 SR-056 baseline correction; v6.0.0 wire-format ratification; v7.0.0 Phase B drafted; v8.0.0 retired-stub content pinned; v9.0.0 fold timing pinned; v10.0.0 response envelope pinned; v11.0.0 incremental-clause dropped; v12.0.0 attribution semantics pinned; v13.0.0 dormancy/retirement exemption pinned; v14.0.0 not-found shape + match scope pinned; v16.0.0 Phase A position capture retired, Phase B kept as a legacy read-only surface; v17.0.0 Phase B retired, librarian-positions removed)
-last-amended: 2026-11-01
-mapping-pending: true      # SR-073/SR-075 (v16.0.0, position retirement; SCN-015 itself and SR-074, SR-012, SR-105..SR-107 mapped at harness suite 0.12.0) + SR-056 (re-parented to SCN-006 at v16.0.0) + SCN-012/SCN-013/SR-066..SR-072 (v15.0.0, client label) + SR-104 (bound pending gen-1 calibration) — entirely unmapped, evals/ owned by flow-eval
+last-amended: 2026-12-31
+mapping-pending: true      # SR-108 (v17.1.0, source order) + SR-073/SR-075 (v16.0.0, position retirement; SCN-015 itself and SR-074, SR-012, SR-105..SR-107 mapped at harness suite 0.12.0) + SR-056 (re-parented to SCN-006 at v16.0.0) + SCN-012/SCN-013/SR-066..SR-072 (v15.0.0, client label) + SR-104 (bound pending gen-1 calibration) — entirely unmapped, evals/ owned by flow-eval
 # NOTE: the per-version snapshots named in the 'History:' pointers below (spec/history/) and the
 #   panel records and proposed amendments in spec/.staging/ are kept locally and are not part of
 #   the published repository; earlier commits still contain them.
@@ -1271,6 +1271,12 @@ SRs (SR-100+) have no parent.
   `librarian-session` directive not yet recorded for that session, the capture
   mechanism shall append exactly one session-summary entry to that day's session
   record. *(event-driven)* `# ← SCN-001; revised v3.0.0`
+- **SR-108** — When a capture invocation selects a session directive, the system
+  shall take it from the first of these sources that yields a parseable directive:
+  the direct `summary` field; the Stop event's own assistant-message field
+  (`lastAssistantMessage` if it is a string, otherwise `last_assistant_message`);
+  the session transcript. The system shall parse each source on its own and shall
+  never concatenate them. *(event-driven)* `# ← SCN-001; added v17.1.0; refines SR-001 (a transcript can lag the reply that just ended); Copilot CLI and Antigravity send no message and keep their own turn readers; verified by test/capture.test.ts (GROK-6, SRC-1..SRC-5) and test/codex-capture.test.ts (CODEX-6); mapping-pending: true`
 - **SR-002** — When a session summary is captured, the system shall persist it in
   `_librarian/sessions/<YYYY-MM-DD>.md` as durable markdown with mdbase-compatible
   frontmatter. *(event-driven)* `# ← SCN-001`
