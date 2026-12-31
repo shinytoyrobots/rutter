@@ -133,7 +133,7 @@
 <td>Eight steps (M1 to M8), starting with a record written by hand. For contributors</td>
 </tr>
 </tbody></table>
-<p class="footnote">Grok was verified on Linux only (<a href="known-issues.html#the-grok-install-was-tested-on-linux-only">known issues</a>). The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see <a href="known-issues.html#codex-copilot-cli-antigravity-and-muse-code-without-claude-code">known issues</a>.</p>
+<p class="footnote">The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see <a href="known-issues.html#codex-copilot-cli-antigravity-and-muse-code-without-claude-code">known issues</a>.</p>
 <p>Every path ends in two checks, kept separate on purpose. <strong>Capture:</strong> a new line landed in today&#39;s file under <code>_librarian/sessions/</code>. <strong>Recall:</strong> your client can answer from it. A record written by hand (<a href="from-source.html#m3--capture-your-first-memory-by-hand">From source, M3</a>) shows that storage and recall work. It does not show ambient capture, which needs a real session and a hook.</p>
 <h3 id="installation-verified-when">Installation verified when…</h3>
 <p>Configured is not the same as tested. Your install works when all four are true:</p>
@@ -189,7 +189,7 @@
   <span class="label">One route</span>
   <p>If you also use Claude Code, you can instead <a href="#fast-path-for-claude-code">install its plugin</a> and Grok will pick that up; use one route, not both.</p>
 </div>
-<p>This covers xAI&#39;s <code>grok</code> command-line tool, and it needs no Claude Code. You install rutter from npm instead. Check <a href="#before-you-start">Before you start</a> first. Verified with Grok 1.0.62 (October 2026) on a Linux machine that has never had Claude Code. macOS and Windows are untested; see <a href="known-issues.html#the-grok-install-was-tested-on-linux-only">known issues</a>.</p>
+<p>This covers xAI&#39;s <code>grok</code> command-line tool, and it needs no Claude Code. You install rutter from npm instead. Check <a href="#before-you-start">Before you start</a> first. Verified with Grok 1.0.92 (December 2026) on macOS, in a temporary home folder with no Claude Code settings, and earlier with Grok 1.0.62 on a Linux machine that has never had Claude Code. Windows is untested; see <a href="known-issues.html#the-grok-install-was-tested-on-linux-only">known issues</a>.</p>
 <p><strong>1. Install rutter.</strong> The npm package is named <code>rutter-memory</code>, because <code>rutter</code> on npm is an unrelated library.</p>
 <pre><code class="language-bash">npm install -g rutter-memory
 </code></pre>
@@ -397,7 +397,7 @@ rutter-memory install-hook --client codex   # --client antigravity, --client cop
 <p>Now in <a href="manage-and-privacy.html#remove-a-record-you-dont-want">Pause, remove, and privacy</a>.</p>
 <h3 id="what-leaves-your-machine">What leaves your machine</h3>
 <p>Now in <a href="manage-and-privacy.html#what-leaves-your-machine">Pause, remove, and privacy</a>.</p>
-<p class="ref-line"><code>docs/getting-started.md@sha256:9f30f170d219 · built from main@a7615f1</code> · <time class="date" datetime="2026-12-31">31 December 2026</time> · <a href="sources.json">source hashes</a></p>
+<p class="ref-line"><code>docs/getting-started.md@sha256:e68d612f4034 · built from main@01640cc</code> · <time class="date" datetime="2026-12-31">31 December 2026</time> · <a href="sources.json">source hashes</a></p>
 <p class="to-dir"><a href="#doc-directory">Docs navigation</a></p>
 </article>
 </div>
