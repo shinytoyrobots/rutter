@@ -146,3 +146,14 @@ the full server instructions (2,481 bytes):
 
 Session ids are in the Codex session logs under `~/.codex/sessions/2026/10/19/` (P1 `01a156b5`,
 P3 `01a156b6-3d04`, P2 `01a156b6-9693`).
+
+## Addendum, 2026-12-31: Claude Code does have a limit
+
+Claude Code's MCP docs (<https://code.claude.com/docs/en/mcp>) now state that it cuts server instructions, and the
+description of a tool that loads upfront, at 4,096 characters, 2,048 before v2.1.296. A tool loaded through tool
+search gets 16,384. `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` (v2.1.280 or later) overrides both.
+
+The October probe stopped at 4,000 characters, just under the cap. Its result was right; reading it as "no limit"
+was not.
+
+Grok's 2,033-character cut was not re-measured: Grok 1.0.92 was installed but not signed in. The budget stays at 2,033.

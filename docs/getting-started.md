@@ -139,7 +139,7 @@ ls "$LIBRARIAN_VAULT_PATH/_librarian/sessions/"
 
 ## Codex path
 
-Codex cannot use the plugin: it fills in none of a plugin's variables and installs no hook. You install rutter from npm instead. Check [Before you start](#before-you-start) first. Verified with Codex 0.163.0 (October 2026), on a machine that also had Claude Code. The recorded run on the [home page](./index.md#proof) used Codex 0.162.0.
+Don't use the plugin with Codex: Codex does not start the plugin's server, and the plugin's hook labels its records `claude` (see [known issues](./known-issues.md#the-plugin-does-not-work-for-codex)). You install rutter from npm instead. Check [Before you start](#before-you-start) first. Verified with Codex 0.180.0 (December 2026), on a machine that also had Claude Code. The recorded run on the [home page](./index.md#proof) used Codex 0.162.0.
 
 **1. Install rutter.** The npm package is named `rutter-memory`, because `rutter` on npm is an unrelated library.
 
@@ -191,7 +191,7 @@ ls "$LIBRARIAN_VAULT_PATH/_librarian/sessions/"
 
 ## Copilot CLI path
 
-This covers GitHub's `copilot` command-line tool. Copilot has no plugin install that sets up rutter yet, so you install rutter from npm. Check [Before you start](#before-you-start) first. Verified with Copilot CLI 1.0.98 (October 2026), on a machine that also had Claude Code.
+This covers GitHub's `copilot` command-line tool. Copilot has no plugin install that sets up rutter yet, so you install rutter from npm. Check [Before you start](#before-you-start) first. Verified with Copilot CLI 1.0.105 (December 2026), on a machine that also had Claude Code.
 
 **1. Install rutter.** The npm package is named `rutter-memory`, because `rutter` on npm is an unrelated library.
 
@@ -239,7 +239,7 @@ ls "$LIBRARIAN_VAULT_PATH/_librarian/sessions/"
 
 ## Antigravity path
 
-This covers the `agy` command-line tool, not the Antigravity IDE. Antigravity has no plugin install, so you install rutter from npm. Check [Before you start](#before-you-start) first. Verified with `agy` 1.3.2 (October 2026), on a machine that also had Claude Code.
+This covers the `agy` command-line tool, not the Antigravity IDE. Antigravity has no plugin install, so you install rutter from npm. Check [Before you start](#before-you-start) first. Verified with `agy` 1.6.7 (December 2026), on a machine that also had Claude Code.
 
 **1. Install rutter.** The npm package is named `rutter-memory`, because `rutter` on npm is an unrelated library.
 
@@ -279,7 +279,7 @@ ls "/path/to/your/notes/_librarian/sessions/"
 
 ## Muse Code path
 
-This covers Meta's terminal agent, Muse Code (the `muse` command). Check [Before you start](#before-you-start) first. Verified with Muse Code 1.4.10 (October 2026), on a machine that also had Claude Code. Meta shipped Muse Code as a beta in August 2026.
+This covers Meta's terminal agent, Muse Code (the `muse` command). Check [Before you start](#before-you-start) first. Verified with Muse Code 1.5.5 (December 2026), on a machine that also had Claude Code. Meta shipped Muse Code as a beta in August 2026.
 
 **1. Install rutter.** Install it globally, not through `npx`: the hook needs a path that stays put.
 

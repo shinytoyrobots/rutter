@@ -8,7 +8,7 @@ This page lists problems that have been seen or are likely. For how rutter behav
 
 **What you see:** nothing yet. This is a coverage gap.
 
-**Why:** the Grok route without Claude Code was verified in a Linux environment. The macOS recheck is still open. Windows was never tried.
+**Why:** the Grok route without Claude Code was verified in a Linux environment with Grok 1.0.62. The macOS recheck is still open: Grok 1.0.92 has not been checked. Windows was never tried.
 
 **What to do:** on macOS, follow the Grok path and report what differs. See also the [not tested](#not-tested) issues.
 
@@ -54,11 +54,19 @@ This page lists problems that have been seen or are likely. For how rutter behav
 
 ### Codex needs the rules block; Copilot CLI and Muse Code may need routing text
 
-**What you see:** on Codex 0.163.0 without the block `install-hook` adds to `~/.codex/AGENTS.md`, the model writes no summary line. Recall worked without the block in two runs and failed in one earlier session, so it is less dependable than capture, not broken.
+**What you see:** on Codex 0.180.0 without the block `install-hook` adds to `~/.codex/AGENTS.md`, the model wrote no summary line in three runs. Recall without the block was last checked on 0.163.0: it worked in two runs and failed in one earlier session, so it is less dependable than capture, not broken.
 
-**Why:** Codex hides a server's instructions from the model until it loads one of the server's tools, so the model never learns that rutter exists or how to write the line. The Copilot CLI and Muse Code rules files carry only the capture part of the instructions, not the lines that route "what was I working on?" to rutter's tools. Whether those two clients recall unprompted without them has not been checked.
+**Why:** Codex shows the model only the first paragraph of a server's instructions until it loads one of the server's tools, so the model never learns that rutter exists or how to write the line. The Copilot CLI and Muse Code rules files carry only the capture part of the instructions, not the lines that route "what was I working on?" to rutter's tools. Whether those two clients recall unprompted without them has not been checked.
 
 **What to do:** on Codex, run `rutter-memory install-hook --client codex` again after upgrading to get the block. On Copilot CLI or Muse Code, if recall fails, ask for rutter by name.
+
+### The plugin does not work for Codex
+
+**What you see:** Codex records labeled `client: claude`, or no rutter tools after installing the plugin.
+
+**Why:** Codex 0.180.0 can install the rutter plugin and run its Stop hook, but it does not start the plugin's server. The plugin's hook always labels records `claude`. With the plugin and the npm hook both installed, four of four runs stored one record each, all labeled `claude`. With the plugin alone, the hook writes to the default notes folder unless `LIBRARIAN_VAULT_PATH` is set where Codex starts. These runs skipped Codex's hook trust check.
+
+**What to do:** run `codex plugin remove rutter@rutter`, and use the [Codex path](./getting-started.md#codex-path). Records already written keep their label.
 
 ### Muse Code, Codex, and Copilot CLI have client-specific limits
 
