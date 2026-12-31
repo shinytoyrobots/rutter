@@ -119,11 +119,11 @@ test("CODEX-5: replaying an unchanged directive is a no-op; a later-turn directi
   assert.deepEqual(sessions().map((s) => s.summary), ["Turn one.", "Turn two."]);
 });
 
-test("CODEX-6: precedence -- a Claude-shaped transcript directive wins; camelCase wins over snake_case; sources are never concatenated", () => {
+test("CODEX-6: precedence -- the message wins over a Claude-shaped transcript directive; camelCase wins over snake_case; sources are never concatenated", () => {
   const transcriptPath = path.join(vaultRoot, "cc-transcript-codex-6.jsonl");
   fs.writeFileSync(transcriptPath, JSON.stringify({ message: { content: `Outcome. ${SESSION("From the transcript.")}` } }), "utf8");
   fire({ session_id: "S-codex-6a", transcript_path: transcriptPath, last_assistant_message: SESSION("From the Codex field.") });
-  assert.deepEqual(sessions().map((s) => s.summary), ["From the transcript."]);
+  assert.deepEqual(sessions().map((s) => s.summary), ["From the Codex field."]);
 
   resetLibrarian();
   fire({ session_id: "S-codex-6b", lastAssistantMessage: SESSION("Grok field."), last_assistant_message: SESSION("Codex field.") });

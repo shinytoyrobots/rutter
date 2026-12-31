@@ -157,33 +157,23 @@ function runSessionCapture(payload, getTranscriptText, client) {
     }
 }
 /**
- * Direct payload wins; then the Claude production path (a real `transcript_path`
- * directive); then, only if that yielded nothing, the Grok Stop event's
- * `lastAssistantMessage`. The order is load-bearing: a real Claude transcript
- * always wins and never reaches the `lastAssistantMessage` branch, and because
- * `lastAssistantMessage` is a subset of the transcript extract, the fall-through
- * can only ever substitute a source that also has no directive -- it can never
- * narrow the scan and drop a directive the transcript held. See
- * docs/grok-stop-adapter.md.
+ * Direct payload wins; then the Stop event's own final message; then, only if the
+ * message is absent or yields nothing, the transcript (SR-108). The transcript can
+ * lag the message, so it must not be read first. It still recovers a line written
+ * earlier in the turn, or one a previous firing missed.
  */
 function resolveDirective(payload, getTranscriptText) {
     if (typeof payload.summary === "string") {
         return { summary: payload.summary, refs: payload.refs };
     }
-    if (payload.transcript_path) {
-        const fromTranscript = parseSessionDirective(getTranscriptText());
-        if (fromTranscript)
-            return fromTranscript; // Claude path unchanged
-    }
     const message = assistantMessage(payload);
-    if (message !== null) {
-        return parseSessionDirective(message); // Grok/Codex Stop fallback (may be null)
-    }
-    return null;
+    const fromMessage = message === null ? null : parseSessionDirective(message);
+    if (fromMessage)
+        return fromMessage;
+    return payload.transcript_path ? parseSessionDirective(getTranscriptText()) : null;
 }
 /**
- * The Stop event's finished assistant reply, for hosts whose transcript carries
- * no directive. Grok's camelCase field wins when it is a string; otherwise
+ * The Stop event's finished assistant reply. Grok's camelCase field wins when it is a string; otherwise
  * Codex's snake_case field. Exactly one source is returned -- never a
  * concatenation (see `positionDirectiveSourceText`). Non-string values
  * (null, numbers, objects) are treated as absent.
@@ -353,8 +343,8 @@ const COPILOT_POLL_MS = 50;
 /**
  * Maps a Copilot `agentStop` payload (either casing) onto the shape the shared
  * paths read: the current turn's assistant text becomes the message fallback.
- * The result never carries `transcript_path`, or `resolveDirective` would run the
- * Claude reader over `events.jsonl` first.
+ * The result never carries `transcript_path`, or `resolveDirective` would fall back
+ * to running the Claude reader over `events.jsonl`.
  *
  * Copilot flushes the turn to `events.jsonl` up to ~100 ms AFTER the hook starts
  * (probed: 10 of 10 immediate reads missed the reply). It writes a `hook.start`

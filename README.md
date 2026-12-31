@@ -159,9 +159,10 @@ Stated here rather than discovered later:
 - A directory of markdown notes. Obsidian is what it was built against — wikilinks and frontmatter
   are understood — but nothing requires Obsidian itself.
 - Claude Code, Grok, Codex, Copilot CLI, Antigravity, or Muse Code, for ambient capture. The MCP tools work with any MCP client.
-  The table in *One memory across your AI tools* shows how each of the six captures and links to its setup. Claude Code
-  lifts the directive from the transcript, and so do Copilot CLI and Antigravity (from the current turn). Grok, Codex, and Muse Code
-  use the Stop event's final assistant message, so with Codex and Muse Code the directive must be in the final reply.
+  The table in *One memory across your AI tools* shows how each of the six captures and links to its setup. Claude Code,
+  Grok, Codex, and Muse Code use the Stop event's final assistant message. Claude Code falls back to the transcript when
+  that message has no directive; with Codex and Muse Code the directive must be in the final reply. Copilot CLI and
+  Antigravity read the current turn from the transcript.
 
 ## Setup
 

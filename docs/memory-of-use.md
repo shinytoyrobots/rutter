@@ -154,9 +154,9 @@ it](#which-client-wrote-it)). The hosts differ in what text the hook reads. On e
 from [The directive](#the-directive) holds: each firing keeps the last session directive in the
 text it reads, and two directives in that text collapse to the last.
 
-- **Claude Code** reads the whole transcript. Each firing still keeps only the last directive in
-  it. A line that is no longer last survives only if an earlier firing already captured it, so two
-  directives written in one turn leave only the second.
+- **Claude Code** reads the Stop event's final assistant message first. If that message holds no
+  directive, the hook reads the transcript and keeps the last one there, which recovers a line
+  written mid-turn. Two directives in one turn leave only the last.
 - **Grok** reads the Stop event's final assistant message. Grok clips that message at 32,768
   characters, so a long turn can drop a trailing directive. Two directives in the final message
   collapse to the last.

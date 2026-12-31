@@ -50,6 +50,11 @@ function writeUpdatesJsonl(relPath: string, tokenText: string): string {
 
 const grokDay = (): string => new Date().toISOString().slice(0, 10); // child uses the real clock
 
+const sessionLine = (summary: string): string => `<!-- librarian-session ${JSON.stringify({ summary })} -->`;
+const transcriptRecord = (content: string): string => JSON.stringify({ message: { content } });
+const storedSummaries = (): string[] =>
+  (matter(readSession(grokDay())).data as { sessions: { summary: string }[] }).sessions.map((e) => e.summary);
+
 test("COR-R-001 SCN-001/AC-1: a session yields exactly one curated one-line entry", () => {
   captureSession({ summary: "Decided to adopt node:sqlite; shipped the walking skeleton.", now: NOON });
   const record = readRecord(DAY);
@@ -342,16 +347,70 @@ test("GROK-4 (SR-014): two different directives in lastAssistantMessage under on
   assert.deepEqual(record.sessions.map((s) => s.summary), ["Directive A.", "Directive B."]);
 });
 
-test("GROK-6: a Claude transcript directive wins over a different lastAssistantMessage line (transcript precedence)", () => {
+test("GROK-6: the Stop event's message wins over a different transcript directive (message precedence)", () => {
   const transcriptPath = path.join(vaultRoot, "cc-transcript-grok-6.jsonl");
-  const real = '<!-- librarian-session {"summary":"From the real Claude transcript."} -->';
-  fs.writeFileSync(transcriptPath, JSON.stringify({ message: { content: `Outcome. ${real}` } }), "utf8");
+  fs.writeFileSync(transcriptPath, transcriptRecord(`Outcome. ${sessionLine("From the transcript.")}`), "utf8");
   fireGrok({
     transcript_path: transcriptPath,
-    lastAssistantMessage: 'A DIFFERENT line. <!-- librarian-session {"summary":"From lastAssistantMessage."} -->',
+    lastAssistantMessage: `A DIFFERENT line. ${sessionLine("From lastAssistantMessage.")}`,
     sessionId: "S-grok-6",
   });
-  const record = matter(readSession(grokDay())).data as { sessions: { summary: string }[] };
-  assert.equal(record.sessions.length, 1);
-  assert.equal(record.sessions[0]!.summary, "From the real Claude transcript.", "transcript_path directive wins; lastAssistantMessage ignored");
+  assert.deepEqual(storedSummaries(), ["From lastAssistantMessage."], "the message wins; the transcript is not consulted");
+});
+
+// --- Source order: direct field, then the Stop message, then the transcript (SR-108) ---
+// A transcript is written asynchronously and may not yet hold the final reply.
+
+test("SRC-1 (SR-108): a stale transcript does not hide the new line in the final reply", () => {
+  const transcriptPath = path.join(vaultRoot, "cc-transcript-src-1.jsonl");
+  fs.writeFileSync(transcriptPath, transcriptRecord(sessionLine("A")), "utf8");
+  const base = { transcript_path: transcriptPath, session_id: "S-src-1" };
+
+  fireGrok({ ...base, last_assistant_message: `Turn one. ${sessionLine("A")}` });
+  fireGrok({ ...base, last_assistant_message: `Turn two. ${sessionLine("B")}` }); // transcript still ends at A
+  assert.deepEqual(storedSummaries(), ["A", "B"]);
+
+  const before = readSession(grokDay());
+  fireGrok({ ...base, last_assistant_message: "Turn three, no line." });
+  assert.equal(readSession(grokDay()), before, "record byte-identical");
+  assert.deepEqual(storedSummaries(), ["A", "B"]);
+});
+
+test("SRC-2 (SR-108): a message with no line falls back to the transcript's line", () => {
+  const transcriptPath = path.join(vaultRoot, "cc-transcript-src-2.jsonl");
+  fs.writeFileSync(transcriptPath, transcriptRecord(sessionLine("Written mid-turn.")), "utf8");
+  fireGrok({ transcript_path: transcriptPath, session_id: "S-src-2", last_assistant_message: "Done." });
+  assert.deepEqual(storedSummaries(), ["Written mid-turn."]);
+});
+
+test("SRC-3 (SR-108): a malformed directive in the message falls back to the valid transcript one", () => {
+  const transcriptPath = path.join(vaultRoot, "cc-transcript-src-3.jsonl");
+  fs.writeFileSync(transcriptPath, transcriptRecord(sessionLine("Valid line.")), "utf8");
+  fireGrok({
+    transcript_path: transcriptPath,
+    session_id: "S-src-3",
+    last_assistant_message: '<!-- librarian-session {"summary": oops} -->',
+  });
+  assert.deepEqual(storedSummaries(), ["Valid line."]);
+});
+
+test("SRC-4 (SR-108, SR-013): a message repeating an older stored line adds nothing", () => {
+  const base = { session_id: "S-src-4" };
+  fireGrok({ ...base, last_assistant_message: sessionLine("A") });
+  fireGrok({ ...base, last_assistant_message: sessionLine("B") });
+  const before = readSession(grokDay());
+  fireGrok({ ...base, last_assistant_message: sessionLine("A") });
+  assert.equal(readSession(grokDay()), before);
+});
+
+test("SRC-5 (SR-108): a directive split across the two sources is never joined", () => {
+  const head = "<!-- librarian-session ";
+  const tail = '{"summary":"Joined fragments."} -->';
+  for (const [n, [inTranscript, inMessage]] of [[head, tail], [tail, head]].entries()) {
+    resetLibrarian();
+    const transcriptPath = path.join(vaultRoot, `cc-transcript-src-5-${n}.jsonl`);
+    fs.writeFileSync(transcriptPath, transcriptRecord(inTranscript!), "utf8");
+    fireGrok({ transcript_path: transcriptPath, session_id: `S-src-5-${n}`, last_assistant_message: inMessage });
+    assert.equal(sessionExists(grokDay()), false, `order ${n}: no entry`);
+  }
 });
