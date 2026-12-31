@@ -156,4 +156,6 @@ search gets 16,384. `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` (v2.1.280 or later)
 The October probe stopped at 4,000 characters, just under the cap. Its result was right; reading it as "no limit"
 was not.
 
-Grok's 2,033-character cut was not re-measured: Grok 1.0.92 was installed but not signed in. The budget stays at 2,033.
+Grok's cut was re-measured the same day on Grok 1.0.92 (macOS), with a marker every 25 characters: the last complete
+marker ended at 2,025, followed by 8 characters and "… [truncated]", for both the instructions and a tool
+description. That is 2,033 characters, unchanged. The budget stays at 2,033.

@@ -55,7 +55,7 @@ import { ownership, foreignVaultMessage } from "./vault-owner.js";
  * decision-ledger.md D-instruction-budget.)
  */
 /**
- * Grok 1.0.62 cuts server instructions at 2,033 characters, silently dropping the tail
+ * Grok (1.0.62 and 1.0.92) cuts server instructions at 2,033 characters, silently dropping the tail
  * (docs/instruction-limits-2026-10.md). Claude Code documents a 4,096 cut
  * (2,048 before v2.1.296). Everything a client MUST have to capture correctly therefore sits inside that
  * budget, in priority order: routing, the session directive, the style contract, the

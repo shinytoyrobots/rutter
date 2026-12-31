@@ -54,7 +54,7 @@ run.
 | Any other MCP (Model Context Protocol) client | [Recall only, with npx](./getting-started.md#recall-only-with-npx) | One config entry. Search and recall only: with no hook, nothing is captured |
 | Claude Code, from a clone | [From source](./from-source.md) | Eight steps (M1 to M8), starting with a record written by hand. For contributors |
 
-Grok was verified on Linux only ([known issues](./known-issues.md#the-grok-install-was-tested-on-linux-only)). The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see [known issues](./known-issues.md#codex-copilot-cli-antigravity-and-muse-code-without-claude-code).
+The npm-only paths (Codex, Copilot CLI, Antigravity, Muse Code) were tested on a machine that also had Claude Code, so a clean machine is untested; see [known issues](./known-issues.md#codex-copilot-cli-antigravity-and-muse-code-without-claude-code).
 
 Using something else? Any MCP client can [search and recall with one config
 entry](./getting-started.md#recall-only-with-npx). It cannot capture, because capture needs a hook.

@@ -48,8 +48,8 @@ export const CLIENT_CAPABILITIES: Record<Client, ClientCapability> = {
     capture: true,
     recall: true,
     instructionsFile: false,
-    lastVerified: { version: "1.0.62", date: "2026-10" },
-    qualification: "the-grok-install-was-tested-on-linux-only",
+    lastVerified: { version: "1.0.92", date: "2026-12" },
+    qualification: null,
   },
   codex: {
     name: "Codex",

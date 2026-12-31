@@ -72,7 +72,7 @@ Follow the [Grok path](./getting-started.md#grok-path). In short:
 4. Run the `grok mcp add` line the installer prints. The installer never runs it for you.
 5. Start a new Grok session, do some real work, and check `_librarian/sessions/`.
 
-This route was verified on Linux with Grok 1.0.62 only. See [Known issues](./known-issues.md) for macOS and Windows.
+This route was verified on macOS with Grok 1.0.92 and on Linux with Grok 1.0.62. See [Known issues](./known-issues.md) for Windows.
 
 ### I have Codex, Copilot CLI, Antigravity, or Muse Code. Does adding Grok disturb it?
 
@@ -145,12 +145,12 @@ rutter makes no network calls and runs no model. What its tools return becomes p
 
 ## Known issues
 
-Known issues now have their own page: [Known issues](./known-issues.md). It lists what is confirmed, such as the Grok install being tested on Linux only, and what is not tested yet.
+Known issues now have their own page: [Known issues](./known-issues.md). It lists what is confirmed, such as the Grok install being untested on Windows, and what is not tested yet.
 
 The entries that used to be on this page, each linking to its new home:
 
 - [Confirmed](./known-issues.md#confirmed): now on the Known issues page.
-- [The Grok install was tested on Linux only](./known-issues.md#the-grok-install-was-tested-on-linux-only): now on the Known issues page.
+- [The Grok install is not tested on Windows](./known-issues.md#the-grok-install-was-tested-on-linux-only): now on the Known issues page.
 - [A long Grok turn can lose the summary line](./known-issues.md#a-long-grok-turn-can-lose-the-summary-line): now on the Known issues page.
 - [Capture depends on the model](./known-issues.md#capture-depends-on-the-model): now on the Known issues page.
 - [Two summary lines collapse to one](./known-issues.md#two-summary-lines-collapse-to-one): now on the Known issues page.
